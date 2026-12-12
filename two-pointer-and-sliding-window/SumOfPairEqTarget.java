@@ -14,15 +14,34 @@ class NaiveApproch{
 	}
 }
 
+class TwoPointerApproch{
+	boolean twoSum(int[] arr, int target){
+		int left = 0, right = arr.length - 1;
+		while(left < right){
+			int sum = arr[left] + arr[right];
 
+			if(sum == target)
+				return true;
+			else if(sum < target)
+				left++;
+			else
+				right --;
+		}
+
+		return false;
+	}
+}	
 
 class SumOfPairEqTarget{
 	public static void main(String[] args){
-		int[] arr = {0, -1, 2, -3, 1};
+		int[] arr = {-3, -2, -1, 0, 1, 2};
 		int target = -2;
 		
-		NaiveApproch nv = new NaiveApproch();
-		if(nv.twoSum(arr, target))
+		//NaiveApproch nv = new NaiveApproch();
+		
+		TwoPointerApproch tp = new TwoPointerApproch();
+
+		if(tp.twoSum(arr, target))
 			System.out.println("True");
 		else
 			System.out.println("False");
